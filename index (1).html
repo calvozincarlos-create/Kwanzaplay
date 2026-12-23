@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KwanzaPlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Cores e temas ===== */
+:root{--bg:linear-gradient(#e9efff,#c3d4ff 60%,#d8ccff);--card:#fff;--tx:#14245c;--mu:#66749f;--soft:#e8edfb;--gap:14px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--tx);font:500 16px/1.35 'Baloo 2',ui-rounded,system-ui,sans-serif;padding:78px 0 108px}
+button{font:800 1rem 'Baloo 2',ui-rounded,system-ui;cursor:pointer;border:0;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
+h2{font-size:1.25rem;margin:18px 0 8px}small{color:var(--mu)}
+main,.wrap{max-width:480px;margin:auto;padding:0 14px}
+/* ===== Barra superior com faixa samakaka ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:3;background:var(--card);padding:8px 10px 14px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:conic-gradient(from 150deg at 50% 0,#e23b3b 60deg,#0000 0) 0 0/14px 7px,#ffc21c}
+.av{width:46px;height:46px;border-radius:50%;background:#ffab2e;font-size:28px;position:relative}
+.av b{position:absolute;bottom:-7px;left:2px;right:2px;background:#14245c;color:#fff;font-size:11px;border-radius:9px;white-space:nowrap}
+.pill{background:var(--soft);border-radius:30px;padding:4px 10px;font-weight:800;white-space:nowrap}.money{background:#c5f1d6;color:#08573a}
+/* ===== Cartões e botões 3D ===== */
+.card{display:block;width:100%;background:var(--card);border-radius:24px;padding:16px;margin-bottom:var(--gap);box-shadow:0 8px 20px #2a3b8a26}
+.btn{--c:#19c45c;--s:#0d8a3e;display:block;width:100%;padding:12px;margin-top:10px;border-radius:20px;color:#fff;background:linear-gradient(#fff5 0 45%,#0000 46%),var(--c);box-shadow:0 6px 0 var(--s);font-size:1.15rem;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--s)}
+.gold{--c:#ffc21c;--s:#c98700;color:#4a2800}.blue{--c:#3d6bff;--s:#1f3fb5}
+.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hub{background:linear-gradient(#5573ff,#2030c4);color:#fff;border-radius:22px;padding:12px 2px;box-shadow:0 6px 0 #121d82}
+.tile{background:var(--card);border-radius:18px;padding:8px 0;box-shadow:0 4px 0 #9eaee0;font-size:.8rem;position:relative}
+.hub span,.tile span,.ico{display:block;font-size:36px;filter:drop-shadow(0 4px 2px #0004)}
+button:active>span{transform:scale(.88)}
+/* Carrossel */
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 12% 12px}
+.game{flex:0 0 100%;scroll-snap-align:center;border-radius:28px;padding:14px;color:#fff;text-align:center;box-shadow:0 10px 22px #0004}
+.game .ico{font-size:84px;animation:float 3s ease-in-out infinite}
+.tag{float:left;background:#fff;color:#14245c;border-radius:20px;padding:2px 12px;font-weight:800}
+@keyframes float{50%{transform:translateY(-8px)}}
+.banner{text-align:center;color:#fff;background:linear-gradient(135deg,#19a7ff,#5b3fd6)}.banner.y{background:repeating-conic-gradient(#ffd83a 0 12deg,#ffc81c 0 24deg);color:#14245c}
+.time{display:inline-block;background:#e8233f;color:#fff;border-radius:20px;padding:3px 14px;font-weight:800}
+.big{font-size:2.6rem;font-weight:800;line-height:1.1}
+.bar{height:14px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc21c,#19c45c);border-radius:9px}
+/* ===== Roleta ===== */
+.roul{position:relative;width:min(92vw,360px);aspect-ratio:1;margin:auto}
+#wheel{position:absolute;inset:0;border-radius:50%;border:10px solid #ffc21c;box-shadow:0 10px 0 #b97900,0 18px 30px #0005;transition:transform 4s cubic-bezier(.15,.8,.15,1);background:conic-gradient(#ff5b4d 0 45deg,#ff9a1f 0 90deg,#ffd52e 0 135deg,#5fd63f 0 180deg,#12b886 0 225deg,#23a8ff 0 270deg,#6b5cff 0 315deg,#d9459b 0)}
+#wheel b{position:absolute;inset:0;text-align:center;padding-top:22px;font-size:1.1rem;color:#fff;text-shadow:0 2px 0 #14245c}
+.hand{position:absolute;left:calc(50% - 20px);top:22%;width:40px;height:30%;background:linear-gradient(90deg,#fff3b0,#e58a00);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hubc{position:absolute;left:calc(50% - 34px);top:calc(50% - 34px);width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#ffc21c 55%,#b97900);box-shadow:0 6px 10px #0006}
+/* ===== Loteria, abas, lista ===== */
+.ball{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 45%,#ffc21c 50%,#c98700);color:#14245c;display:grid;place-items:center;font-weight:800}
+.ball.sel{outline:4px solid #19c45c}
+.seg{display:flex;background:var(--card);border-radius:20px;padding:5px;margin:12px 0}.seg button{flex:1;padding:9px;border-radius:16px}.seg .on{background:#3d6bff;color:#fff}
+.li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid var(--soft);font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.nums button{background:var(--soft);border-radius:10px;padding:7px 0}.nums .sel{background:#19c45c;color:#fff}
+/* ===== Navegação, drawer, toast ===== */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -6px 20px #2a3b8a33;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{position:relative;font-size:.72rem}nav span{display:block;font-size:30px;transition:transform .25s cubic-bezier(.3,2,.5,1)}
+nav .on{color:#3d6bff}nav .on span{transform:translateY(-8px) scale(1.2)}
+nav .mid span{width:62px;height:62px;margin:-28px auto 0;border-radius:50%;background:#3d6bff;box-shadow:0 6px 0 #1f3fb5;line-height:62px}
+.dot{position:absolute;top:0;right:14%;background:#e8233f;color:#fff;border-radius:10px;min-width:20px;font-style:normal;font-size:12px;z-index:1}
+#veil{position:fixed;inset:0;background:#080a2399;z-index:4;opacity:0;pointer-events:none;transition:.3s}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:90vh;overflow:auto;z-index:5;background:var(--bg);border-radius:30px 30px 0 0;padding:12px 0 30px;transform:translateY(105%);visibility:hidden;transition:.35s}
+.open #veil{opacity:1;pointer-events:auto}.open #sheet{transform:none;visibility:visible}
+#toast{position:fixed;top:74px;left:14px;right:14px;max-width:440px;margin:auto;z-index:8;background:#14245cf2;color:#fff;border-radius:30px;padding:10px 16px;transform:translateY(-180px);transition:.4s cubic-bezier(.3,1.5,.5,1)}
+#toast.on{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="av">😎<b>Nv. 19</b></div>
+ <span class="pill">💎 1</span><span class="pill">🎟️ <span id="kp"></span> KP</span><span class="pill money">💵 <span id="kz">0</span> Kz</span>
+</header>
+<div id="toast" role="status"></div>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div id="veil" onclick="closeS()"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="wrap"><button class="pill" onclick="closeS()">✕ Fechar</button><div id="body"></div></div></div>
+<script>
+/* ===== Dados fictícios ===== */
+const $=s=>document.querySelector(s);
+let kp=0,spins=2,checkin='',rot=0,tab='home',period=0,timer,busy=false;
+const chances=[null,null,null];
+const GAMES=[['Quiz de Angola','🇦🇴','Cultura','#e8453f,#7a1630',1250],['Reflexo Rápido','🎯','Rápido','#ff9a1f,#b8360c',4730],['Memória','🧠','Puzzle','#8b5cff,#32167a',980],['Adivinha o Dado','🎲','Sorte','#12b886,#06553f',320],['Pedra, Papel, Tesoura','✂️','Duelo','#23a8ff,#163f9e',760],['Corrida de Toques','⚡','Arcada','#d9459b,#661154',87]];
+const NAV=[['loja','🏪','Loja','!'],['roleta','🎡','Girar',spins],['home','🎮','Jogar'],['tarefas','🪙','Missões',3],['carteira','👛','Carteira']];
+
+/* ===== Utilitários de UI ===== */
+const fmt=n=>n.toLocaleString('pt-PT');
+const btn=(t,fn,c='')=>`<button class="btn ${c}" onclick="${fn}">${t}</button>`;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const clock=h=>`<span class="time">⏱ <span data-end="${Date.now()+h*36e5}"></span></span>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('on'),2600)}
+function tickClocks(){document.querySelectorAll('[data-end]').forEach(e=>{const s=Math.max(0,(e.dataset.end-Date.now())/1000|0);e.textContent=`${s/3600|0}h ${s/60%60|0}m ${s%60}s`})}
+async function copy(b,t){
+ try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Não foi possível copiar')}
+ const o=b.textContent;b.textContent='✅ Copiado!';setTimeout(()=>b.textContent=o,1500);
+}
+const code=(label,v)=>`<div class="card row"><div class="grow"><small>${label}</small><br><b>${v}</b></div><button class="pill" onclick="copy(this,'${v}')">📋 Copiar</button></div>`;
+
+/* ===== Saldo: 100 KP = 1 Kz, guardado no telemóvel ===== */
+const kzTxt=()=>(kp/100).toLocaleString('pt-PT',{maximumFractionDigits:2});
+const falta=()=>kp>=50000?'Já atingiu o mínimo (demo)':'Faltam '+((50000-kp)/100).toLocaleString('pt-PT')+' Kz';
+function guardar(){try{localStorage.setItem('kp_ui',JSON.stringify({kp,spins,checkin,chances,rec:GAMES.map(g=>g[4])}))}catch{}}
+GAMES.forEach(g=>g[4]=0);
+try{const d=JSON.parse(localStorage.getItem('kp_ui'));if(d){kp=d.kp;spins=d.spins;checkin=d.checkin;(d.chances||[]).forEach((c,i)=>chances[i]=c);d.rec.forEach((r,i)=>GAMES[i][4]=r)}}catch{}
+function fazerCheckin(){const h=new Date().toDateString();if(checkin===h)return toast('O check-in de hoje já foi feito');checkin=h;kp+=30;render();toast('Check-in: +30 KP')}
+function comprar(n,preco){if(kp<preco)return toast('KP insuficientes');if(n!=='3 giros')return toast(n+': em breve');kp-=preco;spins+=3;render();toast('+3 giros')}
+
+/* ===== Ecrãs principais (barra inferior) ===== */
+const VIEWS={
+ home:()=>`<div class="car">${GAMES.map(g=>`<article class="game" style="background:linear-gradient(160deg,${g[3]})"><span class="tag">${g[2]}</span><span class="ico">${g[1]}</span><h2>${g[0]}</h2>${btn('Jogar',`play(${GAMES.indexOf(g)})`)}<p>Recorde pessoal: <b>${fmt(g[4])}</b></p></article>`).join('')}</div>
+ <button class="btn blue" onclick="openS('todos')">Mostrar todos os jogos</button>
+ <h2>Ganhe muito</h2><div class="g3">${[['rank','🏆','Classificação'],['sorteio','🎁','Sorteio'],['loteria','🎱','Loteria']].map(x=>`<button class="hub" onclick="openS('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}</div>
+ <h2>Todo dia</h2><div class="g4">${[['🎯','Missões',"go('tarefas')"],['🎡','Girar',"go('roleta')"],['📅','Check-in',"fazerCheckin()"],['🎀','Prenda',"toast('Abriu a prenda diária!')"]].map(x=>`<button class="tile" onclick="${x[2]}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`,
+ roleta:()=>`<h2 style="text-align:center">Roleta da Sorte</h2><div class="roul"><div id="wheel" style="transform:rotate(${rot}deg)">${PRIZES.map((p,i)=>`<b style="transform:rotate(${i*45+22.5}deg)">${p}</b>`).join('')}</div><div class="hand"></div><div class="hubc"></div></div>
+ <p style="text-align:center"><span class="time">🎡 <span id="spins">${spins}</span> giros</span></p>
+ <div class="card" style="text-align:center"><b>Sequência diária</b><div class="big">🔥 4/7</div>${bar(57)}<small>Faltam 3 dias para a prenda da semana</small></div>${btn('Para girar 🎬','spin()','gold')}
+ <div class="card" style="margin-top:18px"><b>Probabilidades</b>${[['Sem prémio',60],['10 ou 20 KP',28],['+1 giro',5],['1 Kz',4],['2 Kz',2],['5 Kz',1]].map(x=>`<div class="li"><span>${x[0]}</span><span>${x[1]}%</span></div>`).join('')}</div>`,
+ tarefas:()=>`<div class="card banner"><div class="big">🪙 40 000 Kz</div>Prémio do torneio de missões<br>${clock(23)}</div>
+ <div class="seg">${['Tarefas diárias','Tarefas semanais'].map((t,i)=>`<button class="${i===period?'on':''}" onclick="period=${i};render()">${t}</button>`).join('')}</div>
+ ${(period?[['🎬','Ver 10 anúncios',60,2000],['🎮','Jogar 30 jogos',40,4000],['🔥','Entrar 7 dias',57,3000]]:[['🎬','Ver anúncio',0,300],['🎮','Jogar 2 jogos',100,150],['🕹️','Jogar 5 jogos',40,400],['👾','Jogar 10 jogos',20,1500]]).map(t=>`<button class="card row" onclick="toast('${t[2]===100?'Recompensa pronta (demo)':t[1]+': '+t[2]+'% concluído'}')"><span class="ico">${t[0]}</span><span class="grow"><b>${t[1]}</b>${bar(t[2])}<small>${t[2]}%</small></span><b>${fmt(t[3])} 🎟️</b></button>`).join('')}`,
+ loja:()=>`<h2>Loja</h2>${[['⚡','5 energias',500],['🎡','3 giros',900],['💎','10 gemas',2500]].map(x=>`<div class="card row"><span class="ico">${x[0]}</span><b class="grow">${x[1]}</b><div>${btn(fmt(x[2])+' 🎟️',`comprar('${x[1]}',${x[2]})`,'gold')}</div></div>`).join('')}`,
+ carteira:()=>`<div class="card banner"><small style="color:#fff">Saldo disponível</small><div class="big">${kzTxt()} Kz</div>${fmt(kp)} KP</div>
+ <div class="card"><b>Mínimo para levantar: 500 Kz</b>${bar(Math.min(100,kp/500))}<small>${falta()}</small>${btn('Levantar',"openS('levantar')")}</div>${code('Código de convite','KP-ANG244')}`
+};
+
+/* ===== Drawers ===== */
+const SHEETS={
+ rank:()=>`<div class="card banner"><div class="big">🏁🏆</div><h2>Torneio Diário</h2>Termina em ${clock(22)}</div>
+ <div class="card"><div class="row"><span class="ico">😎</span><div class="grow"><b>Você</b><br><small>Posição: —  ·  640 pts</small></div><b>SEM PRÉMIO</b></div>${bar(64)}<small>Alcance 1 000 pontos para entrar no placar</small></div>
+ <div class="g3" style="align-items:end;text-align:center">${[['🥈','Nzinga',7000,90],['🥇','Kiala',20000,120],['🥉','Weza',5000,70]].map(p=>`<div class="hub" style="min-height:${p[3]+60}px"><span>${p[0]}</span>${p[1]}<br>${fmt(p[2])} Kz</div>`).join('')}</div>
+ <div class="card" style="margin-top:18px">${['Mauro','Yola','Edson','Luena'].map((n,i)=>`<div class="li"><span>${i+4}.º ${n}</span><span>${fmt(3000-i*500)} Kz</span></div>`).join('')}</div>`,
+ loteria:()=>`<div class="card banner y"><h2>Jackpot KwanzaPlay</h2><div class="big">💰 1 000 000 Kz</div>Sorteio em ${clock(7)}</div>
+ <div class="card">${chances.map((c,i)=>`<div class="row" style="justify-content:space-between"><b>Chance ${i+1}</b><span class="pill">${c?'Escolhido ✅':'Não escolhido ❗'}</span></div><div class="row" style="justify-content:space-between;margin:8px 0 14px">${(c||Array(5).fill('?')).map(n=>`<span class="ball">${n}</span>`).join('')}</div>`).join('')}${btn('Escolha os números','pick()')}<small>Demonstração, sem prémios reais.</small></div>`,
+ sorteio:()=>`<div class="card banner"><div class="big">🎁</div><h2>Sorteio semanal</h2><b>Smartphone + 10 000 Kz</b><br>${clock(52)}</div><div class="card">Os seus bilhetes: <b>3</b>${btn('Obter bilhete 🎬',"toast('+1 bilhete (demo)')",'gold')}</div>${code('ID de participação','SRT-2026-00417')}`,
+ todos:()=>`<h2>6 mini-jogos</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${GAMES.map(g=>`<div class="game" style="background:linear-gradient(160deg,${g[3]})"><span class="tag">${g[2]}</span><span class="ico">${g[1]}</span><b>${g[0]}</b>${btn('Jogar',`play(${GAMES.indexOf(g)})`)}</div>`).join('')}</div>`,
+ levantar:()=>`<h2>Escolha o método</h2>${['Multicaixa Express','Unitel Money','Afrimoney','Recarga de Saldo'].map(m=>btn(m,`toast('${m}: '+falta())`,'blue')).join('')}<h2>Último pedido (exemplo)</h2>${code('Comprovativo','KPL-7F3A-9021')}`
+};
+
+/* ===== Navegação ===== */
+function render(){
+ $('#kp').textContent=fmt(kp);$('#kz').textContent=kzTxt();guardar();
+ $('#view').innerHTML=VIEWS[tab]();
+ $('#nav').innerHTML=NAV.map(([k,i,n,d])=>{if(k==='roleta')d=spins;return `<button class="${k===tab?'on':''} ${k==='home'?'mid':''}" onclick="go('${k}')">${d?`<i class="dot">${d}</i>`:''}<span>${i}</span>${n}</button>`}).join('');
+ tickClocks();
+}
+function go(t){if(busy)return;tab=t;closeS();render();scrollTo(0,0)}
+function openS(n){$('#body').innerHTML=SHEETS[n]();document.body.classList.add('open');$('#sheet').scrollTop=0;tickClocks()}
+function closeS(){document.body.classList.remove('open')}
+
+/* ===== Roleta (animação) ===== */
+const PRIZES=['Nada','1 Kz','10 KP','+1 giro','Nada','5 Kz','20 KP','2 Kz'];
+const CHANCES=[30,4,22,5,30,1,6,2]; // % de cada fatia (soma 100)
+function sortear(){let r=Math.random()*100;return CHANCES.findIndex(p=>(r-=p)<0)}
+function spin(){
+ if(busy)return;if(!spins)return toast('Sem giros. Volte amanhã!');
+ busy=true;spins--;$('#spins').textContent=spins;toast('🎬 Anúncio simulado…');
+ const i=sortear();
+ rot+=1800+((360-(i*45+22.5)-rot%360)+360)%360;
+ $('#wheel').style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{busy=false;const p=PRIZES[i],v=parseInt(p);if(p==='+1 giro')spins++;else if(v)kp+=p.endsWith('Kz')?v*100:v;render();toast(PRIZES[i]==='Nada'?'😢 Não saiu prémio. Tente outra vez!':'🎉 Saiu: '+PRIZES[i]+' (demo)')},4100);
+}
+
+/* ===== Anúncio obrigatório (simulado): ligar aqui a rede de anúncios ===== */
+function anuncio(feito){
+ const a=document.createElement('div');let t=5;
+ a.style.cssText='position:fixed;inset:0;z-index:9;background:#080a23ee;display:grid;place-items:center;padding:20px';
+ a.innerHTML='<div class="card" style="max-width:360px;text-align:center"><small>Anúncio de teste</small><div class="big" style="padding:40px 0">📺</div><b></b><button class="btn" disabled style="opacity:.5">Confirmar números</button><button class="btn blue">Cancelar</button></div>';
+ document.body.append(a);
+ const [ok,nao]=a.querySelectorAll('button'),txt=a.querySelector('b');txt.textContent='Aguarde 5s';
+ const id=setInterval(()=>{if(document.hidden)return;t--;txt.textContent=t>0?`Aguarde ${t}s`:'Anúncio concluído';if(t<=0){clearInterval(id);ok.disabled=false;ok.style.opacity=1}},1000);
+ const fechar=()=>{clearInterval(id);a.remove()};
+ nao.onclick=fechar;ok.onclick=()=>{fechar();feito()};
+}
+
+/* ===== Loteria: escolher 5 números ===== */
+let picks=[];
+function pick(){
+ if(chances.every(Boolean))return toast('As 3 chances já estão preenchidas');
+ picks=[];
+ $('#body').innerHTML=`<h2>Escolha 5 números</h2><div class="card nums">${Array.from({length:49},(_,i)=>`<button onclick="num(this,${i+1})">${i+1}</button>`).join('')}</div>${btn('Confirmar','confirmPick()')}`;
+}
+function num(b,n){
+ if(picks.includes(n))picks=picks.filter(x=>x!==n);else if(picks.length<5)picks.push(n);
+ b.classList.toggle('sel',picks.includes(n));
+}
+function confirmPick(){
+ if(picks.length<5)return toast(`Faltam ${5-picks.length} números`);
+ const nums=[...picks].sort((a,b)=>a-b);
+ anuncio(()=>{chances[chances.indexOf(null)]=nums;guardar();openS('loteria');toast('Números confirmados')});
+}
+
+render();setInterval(tickClocks,1000);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+setTimeout(()=>toast('🏆 Torneio diário aberto: entre no placar!'),900);
+</script>
+<script>
+/* ===== 6 MINI-JOGOS ===== */
+let T=[];
+const stopG=()=>{T.forEach(clearInterval);T=[]};
+const fechar=closeS; closeS=()=>{stopG();fechar()};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const add=(box,txt,fn,c='blue')=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=txt;b.onclick=e=>{if(e.isTrusted)fn(b)};box.append(b);return b};
+const lock=box=>box.querySelectorAll('button').forEach(b=>b.disabled=true);
+const later=(f,ms)=>T.push(setTimeout(f,ms));
+function tempo(s,info,label,done){
+ const f=()=>info.textContent=`⏱ ${s}s · ${label}`;f();
+ T.push(setInterval(()=>{s--;f();if(!s)done()},1000));
+}
+function play(i){
+ stopG();openS('todos');
+ $('#body').innerHTML=`<div class="card" style="text-align:center;margin-top:12px"><span class="ico">${GAMES[i][1]}</span><h2>${GAMES[i][0]}</h2><b id="info"></b><div id="box"></div></div>`;
+ const box=$('#box');let over=false;
+ RUN[i](box,$('#info'),(won,msg,score)=>{
+  if(over)return;over=true;stopG();
+  const premio=won?[10,10,10,20,6,8][i]:0;
+  kp+=premio;if(won)enviarPontos(i);GAMES[i][4]=Math.max(GAMES[i][4],score);render();
+  $('#info').textContent=msg;box.style.cssText='';box.innerHTML=`<div class="big">+${premio} KP</div>`;
+  add(box,'Jogar de novo',()=>play(i),'');
+ });
+}
+const grid=(box,n)=>box.style.cssText=`display:grid;grid-template-columns:repeat(${n},1fr);gap:8px`;
+const RUN=[
+ function quiz(box,info,end){
+  // pergunta, resposta certa, erradas
+  const Q=mix([['Capital de Angola?','Luanda','Huambo','Benguela'],['Ano da independência?','1975','1961','2002'],['Primeiro Presidente?','Agostinho Neto','Jonas Savimbi','Holden Roberto'],['Quantas províncias há agora?','21','18','16'],['As Quedas de Kalandula ficam em…','Malanje','Uíge','Huíla'],['Animal símbolo nacional?','Palanca negra gigante','Elefante','Leão'],['Qual é um género musical angolano?','Semba','Fado','Morna'],['Província separada do resto do território?','Cabinda','Cunene','Bié']]).slice(0,5);
+  let n=0,ok=0;
+  const next=()=>{if(n===5)return end(ok>=3,`${ok}/5 certas`,ok*100);const [p,...r]=Q[n];info.textContent=`${n+1}/5 · ${p}`;box.innerHTML='';mix(r).forEach(o=>add(box,o,()=>{if(o===r[0])ok++;n++;next()}))};next();
+ },
+ function reflexo(box,info,end){
+  let n=0;box.style.cssText='position:relative;height:280px;background:var(--soft);border-radius:20px;margin-top:10px';
+  const spawn=()=>{box.innerHTML='';const b=add(box,'🎯',()=>{n++;spawn()},'gold');b.style.cssText=`position:absolute;width:64px;left:${Math.random()*75}%;top:${Math.random()*75}%`};spawn();
+  tempo(15,info,'acerte 10 alvos',()=>end(n>=10,`${n} alvos`,n*100));
+ },
+ function memoria(box,info,end){
+  let open=[],found=0,s=Date.now();grid(box,3);
+  mix(['🦁','🥁','🌴','🐘','⭐','🐟'].flatMap(x=>[x,x])).forEach(x=>add(box,'❔',b=>{
+   if(open.length>1||b.textContent!=='❔')return;b.textContent=x;open.push(b);if(open.length<2)return;
+   if(open[0].textContent===open[1].textContent){open=[];if(++found===6)end(true,'Todos os pares!',1000-Math.min(900,(Date.now()-s)/50|0))}
+   else later(()=>{open.forEach(c=>c.textContent='❔');open=[]},700);
+  }));
+  tempo(45,info,'encontre os 6 pares',()=>end(false,'Tempo esgotado',found*50));
+ },
+ function dado(box,info,end){
+  info.textContent='Que número vai sair?';grid(box,3);
+  [1,2,3,4,5,6].forEach(n=>add(box,n,()=>{lock(box);info.textContent='🎲 A lançar…';later(()=>{const d=1+(Math.random()*6|0);end(d===n,`Saiu ${d}`,d===n?100:0)},1200)}));
+ },
+ function ppt(box,info,end){
+  const o=['✊ Pedra','✋ Papel','✌️ Tesoura'];info.textContent='Escolha a sua jogada';
+  o.forEach((x,a)=>add(box,x,()=>{lock(box);info.textContent='1, 2, 3…';later(()=>{const c=Math.random()*3|0,r=(a-c+3)%3;end(r===1,`CPU: ${o[c]}. ${['Empate','Ganhou!','Perdeu'][r]}`,r===1?100:0)},1000)}));
+ },
+ function toques(box,info,end){
+  let n=0,last=0;
+  const b=add(box,'TOQUE!',()=>{const t=performance.now();if(t-last<65)return;last=t;b.textContent=++n},'gold');b.style.height='180px';
+  tempo(10,info,'faça 40 toques',()=>end(n>=40,`${n} toques`,n));
+ }
+];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== RANKING E SORTEIO REAIS (Supabase) =====
+   Preencha com Project URL e chave "anon" (Settings > API). Nunca a chave service_role. */
+const SUPA_URL='https://czhavhiqfspdxvgwsxmm.supabase.co', SUPA_KEY='sb_publishable_L18vUOjOSuVWMsV9L_FwyA_x1nScnIW';
+const PREMIO='Prémio a anunciar'; // escreva só o que vai mesmo entregar
+const db=SUPA_URL&&window.supabase?supabase.createClient(SUPA_URL,SUPA_KEY):null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function rpc(fn,args){
+ if(!db)throw Error('Servidor ainda não ligado');
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){const {error}=await db.auth.signInAnonymously();if(error)throw error}
+ const {data,error}=await db.rpc(fn,args);if(error)throw error;return data;
+}
+async function enviarPontos(i){
+ if(!db)return;
+ try{toast(`🏆 +${await rpc('pontuar',{p_jogo:i})} pontos no ranking`)}catch(e){toast(e.message)}
+}
+async function registar(){
+ try{await rpc('registar',{p_nome:$('#nome').value.trim()});openS('rank')}catch(e){toast(e.message)}
+}
+async function carregar(id,fn){
+ const el=$(id);
+ try{const h=await fn();if(el.isConnected){el.innerHTML=h;tickClocks()}}catch(e){el.textContent=e.message}
+}
+SHEETS.rank=()=>{
+ setTimeout(()=>carregar('#lista',async()=>{
+  const r=await rpc('ranking');
+  return r.map(x=>`<div class="li"><span>${x.pos}.º ${esc(x.nome)}${x.eu?' (você)':''}</span><span>${x.total} pts</span></div>`).join('')||'Ainda ninguém pontuou hoje.';
+ }));
+ return `<div class="card banner"><div class="big">🏆</div><h2>Ranking de hoje</h2></div>
+ <div class="card"><b>O seu nome no ranking</b><input id="nome" maxlength="20" style="width:100%;padding:10px;border-radius:12px;border:2px solid var(--soft);font:inherit">${btn('Guardar nome','registar()','blue')}</div><div class="card" id="lista">A carregar…</div>`;
+};
+SHEETS.sorteio=()=>{
+ setTimeout(()=>carregar('#sorte',async()=>{
+  const s=await rpc('sorteio_info');
+  return `<div class="card">Termina em <span class="time" data-end="${Date.parse(s.fim)}"></span><div class="li"><span>Os seus bilhetes</span><span>${s.meus}</span></div><div class="li"><span>Total de bilhetes</span><span>${s.total}</span></div><small>1 bilhete por cada 100 pontos ganhos esta semana.</small></div>
+  <div class="card">${s.ultimo?`Último vencedor: <b>${esc(s.ultimo.nome)}</b> (semana de ${esc(s.ultimo.semana)})`:'Ainda não houve sorteios.'}</div>`;
+ }));
+ return `<div class="card banner"><div class="big">🎁</div><h2>Sorteio semanal</h2><b>${PREMIO}</b></div><div id="sorte" class="card">A carregar…</div>`;
+};
+</script>
+</body>
+</html>
